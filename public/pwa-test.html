@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Implementation Test</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #0a171a;
+            color: #efffa5;
+            line-height: 1.6;
+        }
+        h1, h2 { color: #efffa5; }
+        .test-section {
+            background: #1a2a2f;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 2px solid #00a8c2;
+        }
+        .status {
+            padding: 8px 16px;
+            border-radius: 4px;
+            display: inline-block;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        .pass { background: #28a745; color: white; }
+        .fail { background: #dc3545; color: white; }
+        .warning { background: #ffc107; color: black; }
+        button {
+            background: #00a8c2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0088a0;
+        }
+        pre {
+            background: #0a171a;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            color: #ffffff;
+            border: 1px solid #00a8c2;
+        }
+        .info { color: #ffffff; }
+        a { color: #00a8c2; }
+    </style>
+</head>
+<body>
+    <h1>PWA Implementation Verification</h1>
+    <p class="info">This page tests your Progressive Web App implementation to ensure everything is working correctly.</p>
+
+    <div class="test-section">
+        <h2>1. Manifest File Test</h2>
+        <div id="manifest-test">Testing...</div>
+        <pre id="manifest-content"></pre>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Service Worker Test</h2>
+        <div id="sw-test">Testing...</div>
+        <button onclick="testServiceWorker()">Retest Service Worker</button>
+        <button onclick="unregisterServiceWorker()">Unregister SW</button>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Icons Test</h2>
+        <div id="icons-test">Testing...</div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Display Mode</h2>
+        <div id="display-test">Testing...</div>
+    </div>
+
+    <div class="test-section">
+        <h2>5. Install Prompt</h2>
+        <div id="install-test">Testing...</div>
+        <button id="install-button" style="display: none;">Install App</button>
+    </div>
+
+    <div class="test-section">
+        <h2>6. Browser Support</h2>
+        <div id="support-test">Testing...</div>
+    </div>
+
+    <div class="test-section">
+        <h2>Testing Checklist</h2>
+        <ul class="info">
+            <li>Open Chrome DevTools → Application → Manifest</li>
+            <li>Check "Service Workers" in Application tab</li>
+            <li>Use Lighthouse to audit PWA score</li>
+            <li>Test offline functionality (Network tab → Offline)</li>
+            <li>Test "Add to Home Screen" on mobile device</li>
+            <li>Verify icons appear correctly</li>
+        </ul>
+    </div>
+
+    <script>
+        let deferredPrompt;
+
+        async function testManifest() {
+            const manifestTest = document.getElementById('manifest-test');
+            const manifestContent = document.getElementById('manifest-content');
+
+            try {
+                const response = await fetch('/manifest.json');
+                if (response.ok) {
+                    const manifest = await response.json();
+                    manifestTest.innerHTML = '<span class="status pass">✓ PASS</span> Manifest file found and valid';
+                    manifestContent.textContent = JSON.stringify(manifest, null, 2);
+                } else {
+                    manifestTest.innerHTML = '<span class="status fail">✗ FAIL</span> Manifest file not found';
+                }
+            } catch (error) {
+                manifestTest.innerHTML = '<span class="status fail">✗ FAIL</span> Error loading manifest: ' + error.message;
+            }
+        }
+
+        async function testServiceWorker() {
+            const swTest = document.getElementById('sw-test');
+
+            if (!('serviceWorker' in navigator)) {
+                swTest.innerHTML = '<span class="status fail">✗ FAIL</span> Service Workers not supported';
+                return;
+            }
+
+            try {
+                const registrations = await navigator.serviceWorker.getRegistrations();
+                if (registrations.length > 0) {
+                    const reg = registrations[0];
+                    swTest.innerHTML = `
+                        <span class="status pass">✓ PASS</span> Service Worker registered<br>
+                        <span class="info">Scope: ${reg.scope}</span><br>
+                        <span class="info">State: ${reg.active ? reg.active.state : 'Not active'}</span>
+                    `;
+                } else {
+                    swTest.innerHTML = '<span class="status warning">⚠ WARNING</span> No Service Worker registered yet (reload page)';
+                }
+            } catch (error) {
+                swTest.innerHTML = '<span class="status fail">✗ FAIL</span> Error: ' + error.message;
+            }
+        }
+
+        async function unregisterServiceWorker() {
+            const registrations = await navigator.serviceWorker.getRegistrations();
+            for (let registration of registrations) {
+                await registration.unregister();
+            }
+            alert('Service Worker unregistered. Reload the page.');
+        }
+
+        async function testIcons() {
+            const iconsTest = document.getElementById('icons-test');
+            const iconSizes = [72, 96, 128, 144, 152, 192, 384, 512];
+            let results = '';
+
+            for (const size of iconSizes) {
+                try {
+                    const response = await fetch(`/icons/icon-${size}x${size}.png`);
+                    if (response.ok) {
+                        results += `<span class="status pass">✓</span> ${size}x${size}.png<br>`;
+                    } else {
+                        results += `<span class="status fail">✗</span> ${size}x${size}.png missing<br>`;
+                    }
+                } catch (error) {
+                    results += `<span class="status fail">✗</span> ${size}x${size}.png error<br>`;
+                }
+            }
+
+            iconsTest.innerHTML = results || '<span class="status fail">✗ FAIL</span> No icons found';
+        }
+
+        function testDisplayMode() {
+            const displayTest = document.getElementById('display-test');
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
+            const isFullscreen = window.matchMedia('(display-mode: fullscreen)').matches;
+
+            if (isStandalone) {
+                displayTest.innerHTML = '<span class="status pass">✓ PASS</span> Running in standalone mode (PWA installed)';
+            } else if (isFullscreen) {
+                displayTest.innerHTML = '<span class="status pass">✓ PASS</span> Running in fullscreen mode';
+            } else {
+                displayTest.innerHTML = '<span class="status warning">⚠ INFO</span> Running in browser mode (not installed)';
+            }
+        }
+
+        function testInstallPrompt() {
+            const installTest = document.getElementById('install-test');
+            const installButton = document.getElementById('install-button');
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                installButton.style.display = 'inline-block';
+                installTest.innerHTML = '<span class="status pass">✓ PASS</span> Install prompt available';
+            });
+
+            window.addEventListener('appinstalled', () => {
+                installTest.innerHTML = '<span class="status pass">✓ PASS</span> App installed successfully!';
+                installButton.style.display = 'none';
+            });
+
+            installButton.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    installTest.innerHTML += `<br><span class="info">User choice: ${outcome}</span>`;
+                    deferredPrompt = null;
+                }
+            });
+
+            setTimeout(() => {
+                if (!deferredPrompt && !window.matchMedia('(display-mode: standalone)').matches) {
+                    installTest.innerHTML = '<span class="status warning">⚠ INFO</span> Install prompt not triggered (may already be installed or not eligible)';
+                }
+            }, 2000);
+        }
+
+        function testBrowserSupport() {
+            const supportTest = document.getElementById('support-test');
+            let results = '';
+
+            const features = {
+                'Service Worker': 'serviceWorker' in navigator,
+                'Cache API': 'caches' in window,
+                'Notifications': 'Notification' in window,
+                'Push API': 'PushManager' in window,
+                'Background Sync': 'sync' in ServiceWorkerRegistration.prototype,
+                'Periodic Sync': 'periodicSync' in ServiceWorkerRegistration.prototype
+            };
+
+            for (const [feature, supported] of Object.entries(features)) {
+                const status = supported ? 'pass' : 'fail';
+                const icon = supported ? '✓' : '✗';
+                results += `<span class="status ${status}">${icon}</span> ${feature}<br>`;
+            }
+
+            supportTest.innerHTML = results;
+        }
+
+        testManifest();
+        testServiceWorker();
+        testIcons();
+        testDisplayMode();
+        testInstallPrompt();
+        testBrowserSupport();
+    </script>
+</body>
+</html>

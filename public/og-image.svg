@@ -1,0 +1,21 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0a171a"/>
+
+  <!-- Decorative border -->
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#00a8c2" stroke-width="8" rx="12"/>
+
+  <!-- Icon -->
+  <rect x="90" y="200" width="230" height="230" fill="none" stroke="#00a8c2" stroke-width="12" rx="8"/>
+  <text x="205" y="360" font-family="Arial, sans-serif" font-size="140" font-weight="bold" fill="#efffa5" text-anchor="middle">A</text>
+
+  <!-- Title -->
+  <text x="380" y="280" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#efffa5">TAP</text>
+
+  <!-- Subtitle -->
+  <text x="380" y="340" font-family="Arial, sans-serif" font-size="32" fill="#00a8c2">Knowledge Testing Platform</text>
+
+  <!-- Description -->
+  <text x="380" y="400" font-family="Arial, sans-serif" font-size="24" fill="#efffa5">Challenge yourself with comprehensive</text>
+  <text x="380" y="435" font-family="Arial, sans-serif" font-size="24" fill="#efffa5">blockchain tests and climb the leaderboards</text>
+</svg>
