@@ -4,6 +4,7 @@ import { useQuestions } from '../hooks/useQuestions';
 import { useAuth } from '../hooks/useAuth';
 import { supabase } from '../lib/supabase';
 import { QuestionWithAnswers } from '../types';
+import { getQuestionCount } from '../lib/testConfig';
 
 interface TestInterfaceProps {
   testId: string;
@@ -21,7 +22,8 @@ const TestInterface: React.FC<TestInterfaceProps> = ({ testId, onBack, onComplet
 
   useEffect(() => {
     if (testId && isAuthenticated) {
-      fetchRandomQuestions(testId, 10);
+      const questionCount = getQuestionCount(testId);
+      fetchRandomQuestions(testId, questionCount);
     }
   }, [testId, isAuthenticated]);
 

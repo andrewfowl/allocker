@@ -42,7 +42,7 @@ const TestSection: React.FC<TestSectionProps> = ({ onStartTest }) => {
             Blockchain Knowledge Tests
           </h2>
           <p className="text-lg md:text-xl max-w-3xl mx-auto px-4" style={{ color: '#00a8c2' }}>
-            Test your blockchain expertise with 10 carefully selected questions covering fundamental concepts
+            Test your blockchain expertise with carefully selected questions covering fundamental concepts
             to advanced topics in blockchain technology and cryptocurrencies.
           </p>
         </div>

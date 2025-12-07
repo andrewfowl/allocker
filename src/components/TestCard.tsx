@@ -1,6 +1,7 @@
 import React from 'react';
 import { Play, Clock, Users } from 'lucide-react';
 import { Test } from '../types';
+import { getQuestionCount } from '../lib/testConfig';
 
 interface TestCardProps {
   test: Test;
@@ -9,6 +10,8 @@ interface TestCardProps {
 }
 
 const TestCard: React.FC<TestCardProps> = ({ test, onStart, participantCount = 0 }) => {
+  const questionCount = getQuestionCount(test.id);
+
   return (
     <div className="p-6 md:p-8 transition-all duration-300 hover:scale-105 h-full flex flex-col" style={{ backgroundColor: '#0a171a' }}>
       <div className="w-12 h-12 md:w-16 md:h-16 flex items-center justify-center mb-4 md:mb-6" style={{ backgroundColor: '#00a8c2' }}>
@@ -26,7 +29,7 @@ const TestCard: React.FC<TestCardProps> = ({ test, onStart, participantCount = 0
       <div className="flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
         <div className="flex items-center gap-2">
           <Clock className="w-4 h-4" style={{ color: '#efffa5' }} />
-          <span className="text-sm md:text-base" style={{ color: '#ffffff' }}>10 Questions</span>
+          <span className="text-sm md:text-base" style={{ color: '#ffffff' }}>{questionCount} Questions</span>
         </div>
         <div className="flex items-center gap-2">
           <Users className="w-4 h-4" style={{ color: '#efffa5' }} />

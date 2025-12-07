@@ -82,7 +82,7 @@
 2. Click "Sign Up"
 3. Create account: name, email, password, company
 4. Click "Start Blockchain Test"
-5. Answer 10 questions
+5. Answer questions (50 for Blockchain Aptitude, 35 for History of Crypto)
 6. Submit test
 7. View results and download certificate
 8. Open profile to see test history
@@ -112,8 +112,8 @@
 **Current Data:**
 - 2 active tests
 - 153 questions total
-  - Blockchain Aptitude Test: 106 questions
-  - History of Crypto: 47 questions
+  - Blockchain Aptitude Test: 106 questions (displays 50 per test)
+  - History of Crypto: 47 questions (displays 35 per test)
 - 2 registered users
 - 1 admin user
 - 1 completed test result

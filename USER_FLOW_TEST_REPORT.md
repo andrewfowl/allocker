@@ -103,18 +103,17 @@ Comprehensive user flow testing was performed across all major features of the A
 **Findings:**
 - ✅ Authentication requirement properly enforced
 - ✅ Clear messaging for unauthenticated users
-- ✅ Questions load from database (10 random questions)
+- ✅ Questions load from database (configurable per test: 50 for Blockchain Aptitude, 35 for History of Crypto)
 - ✅ Timer starts automatically
 - ✅ Loading states handled well
+- ✅ Question count configurable per test via testConfig.ts
 - ⚠️ No test duration limit visible
 - ⚠️ No warning before leaving test page
-- ⚠️ Questions hardcoded to 10 (should be configurable)
 
 **Recommendations:**
 1. Add "Are you sure you want to leave?" warning
-2. Make question count configurable per test
-3. Add optional test duration limits
-4. Save progress periodically
+2. Add optional test duration limits
+3. Save progress periodically
 
 ---
 
